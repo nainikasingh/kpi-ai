@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>KPI AI Agent</title>
+  <link href="/static/style.css" rel="stylesheet">
+  <!-- simple auto-refresh for "real-time" view (optional) -->
+  <meta http-equiv="refresh" content="60">
+</head>
+<body>
+  <div class="container">
+    <h1>KPI AI Agent</h1>
+    <form action="/ask" method="post">
+      <input type="text" name="prompt" placeholder="Ask KPI questions, e.g., 'Which departments are lagging this month?'" required style="width:70%;">
+      <button type="submit">Ask</button>
+    </form>
+
+    {% if prompt %}
+      <h2>Query: {{ prompt }}</h2>
+    {% endif %}
+
+    {% if response %}
+      <div class="response">
+        {% if response.type == 'html' %}
+          {{ response.content | safe }}
+        {% else %}
+          <pre>{{ response.content }}</pre>
+        {% endif %}
+      </div>
+    {% endif %}
+  </div>
+</body>
+</html>

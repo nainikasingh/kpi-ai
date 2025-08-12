@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+motor
+pydantic
+jinja2
+python-dotenv
+google-generativeai
+jinja2
+matplotlib
