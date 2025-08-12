@@ -4,6 +4,7 @@ from bson import ObjectId
 from config import MONGO_URI, DB_NAME
 from typing import List, Dict, Any
 import datetime
+from utils.helpers import filter_data_by_role
 
 client = None
 db = None
@@ -156,3 +157,20 @@ async def get_kpi_trends_for_department(department_id, start_date, end_date):
         {"$sort":{"date":1}}
     ]
     return await db.kpientries.aggregate(pipeline).to_list(length=1000)
+
+
+def get_performance_data(user, start_date, end_date):
+    entries = filter_data_by_role(user, "kpientries", {
+        "date": {"$gte": start_date, "$lte": end_date}
+    })
+    return list(entries)
+
+def get_target_data(user):
+    kpis = filter_data_by_role(user, "kpis")
+    return list(kpis)
+
+def get_time_based_kpis(user, start_date, end_date):
+    entries = filter_data_by_role(user, "kpientries", {
+        "date": {"$gte": start_date, "$lte": end_date}
+    })
+    return list(entries)

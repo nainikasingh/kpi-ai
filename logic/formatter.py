@@ -56,3 +56,31 @@ def html_css_bar_chart(labels: List[str], values: List[float], width_px: int = 7
         </div>
         """
     return rows
+
+def to_html_table(data, headers):
+    """
+    Convert list of dicts into HTML table.
+    """
+    html = "<table border='1' cellpadding='5'><tr>"
+    for h in headers:
+        html += f"<th>{h}</th>"
+    html += "</tr>"
+
+    for row in data:
+        html += "<tr>"
+        for h in headers:
+            html += f"<td>{row.get(h, '')}</td>"
+        html += "</tr>"
+    html += "</table>"
+    return html
+
+def kpi_summary(entries):
+    """
+    Summarise KPI entries into text.
+    """
+    summary_lines = []
+    for e in entries:
+        summary_lines.append(
+            f"{e['kpi_name']}: {e['value']} (Target: {e['target']})"
+        )
+    return "\n".join(summary_lines)
